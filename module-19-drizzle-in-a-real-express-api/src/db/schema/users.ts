@@ -8,5 +8,5 @@ export const usersTable = pgTable("users", {
   // phone: varchar({ length: 20 }).unique(),
 });
 
-export type SelectUser = typeof usersTable.$inferSelect;
-export type InsertUser = typeof usersTable.$inferInsert;
+export type User = typeof usersTable.$inferSelect;
+export type NewUser = typeof usersTable.$inferInsert;
