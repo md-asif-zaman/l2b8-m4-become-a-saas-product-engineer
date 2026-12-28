@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { createUserSchema } from "../db/modules/user/user.validation";
 
 const result = createUserSchema.safeParse({
@@ -7,4 +8,7 @@ const result = createUserSchema.safeParse({
   role: "admin",
 });
 
-console.log(result.error?.issues);
+if (!result.success) {
+  console.log("Message: ", result.error.issues[0]?.message);
+  console.log(z.flattenError(result?.error));
+}
