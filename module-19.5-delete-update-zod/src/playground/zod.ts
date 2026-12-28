@@ -1,7 +1,10 @@
-import { z } from "zod";
+import { createUserSchema } from "../db/modules/user/user.validation";
 
-const nameSchema = z.string().trim().min(1).max(255);
+const result = createUserSchema.safeParse({
+  name: "    ",
+  age: -23,
+  email: "RAHIM",
+  role: "admin",
+});
 
-const good = nameSchema.safeParse("Rahim");
-const bad = nameSchema.safeParse(" ");
-console.log({ good, bad: bad.error?.issues });
+console.log(result.error?.issues);
