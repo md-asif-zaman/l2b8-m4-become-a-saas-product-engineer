@@ -1,0 +1,62 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f0b41b11-e15f-4008-baf9-0ee6c12861fc",
+  "prevIds": [
+    "2f4f4579-8c2a-4cab-8fb0-021cd4e74719"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|uq|public.users.users_phone_key",
+        "n|uq|public.users.users_phone_key",
+        "e|uq|public.users.users_phone_key",
+        "n|con|public.users.users_phone_key",
+        "n|rel|public.users_phone_key"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "e|col|public.users.phone"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.users.phone"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "phone"
+      ],
+      "writes": [
+        "s|col|public.users.phone",
+        "n|col|public.users.phone",
+        "e|col|public.users.phone"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"users\",\"phone\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"users\",\"users_phone_key\"]"
+    }
+  ]
+}
