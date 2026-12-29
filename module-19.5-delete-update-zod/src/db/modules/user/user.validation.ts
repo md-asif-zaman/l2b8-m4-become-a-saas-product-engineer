@@ -17,6 +17,7 @@ export const createUserSchema = z.object({
 
 export const updateUserSchema = createUserSchema
   .exactPartial()
+  // if no data come from req.body or empty object then show error using refine
   .refine((data) => Object.keys(data).length > 0, {
     error: "Send at least one field to update",
   });
